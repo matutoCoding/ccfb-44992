@@ -1,0 +1,148 @@
+:root {
+  --bg: #14161a;
+  --panel: #1d2026;
+  --border: #2c313a;
+  --fg: #e2e5ea;
+  --muted: #9aa3af;
+  --accent: #e07856;
+  --ok: #4caf7d;
+  --warn: #d8a93c;
+  --bad: #d9534f;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font: 14px/1.6 system-ui, 'Segoe UI', 'Microsoft YaHei', sans-serif;
+  background: var(--bg);
+  color: var(--fg);
+  display: flex;
+  min-height: 100vh;
+}
+nav {
+  width: 148px;
+  flex: none;
+  padding: 20px 10px;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+  position: sticky;
+  top: 0;
+  height: 100vh;
+}
+nav .brand {
+  font-weight: 700;
+  font-size: 13px;
+  color: var(--accent);
+  padding: 6px 10px 16px;
+  line-height: 1.4;
+}
+nav a {
+  color: var(--muted);
+  text-decoration: none;
+  padding: 8px 10px;
+  border-radius: 6px;
+}
+nav a.active, nav a:hover { background: var(--panel); color: var(--fg); }
+main { flex: 1; padding: 20px 26px; max-width: 1180px; min-width: 0; }
+h2 { margin: 4px 0 14px; font-size: 20px; }
+h3 { margin: 14px 0 8px; font-size: 15px; }
+h4 { margin: 12px 0 6px; font-size: 13.5px; }
+.card {
+  background: var(--panel);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  margin-bottom: 14px;
+}
+.row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; margin: 6px 0; }
+button {
+  background: #2a2f38;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 12px;
+  cursor: pointer;
+  font-size: 13px;
+}
+button:hover { border-color: var(--accent); }
+button.primary { background: var(--accent); border-color: var(--accent); color: #14161a; font-weight: 600; }
+button.danger { color: var(--bad); }
+button[disabled] { opacity: 0.55; cursor: default; }
+input, select {
+  background: #12141a;
+  color: var(--fg);
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  padding: 6px 8px;
+  font-size: 13px;
+}
+input[type='range'] { padding: 0; }
+table.grid { border-collapse: collapse; width: 100%; margin: 6px 0; }
+table.grid th, table.grid td {
+  border: 1px solid var(--border);
+  padding: 5px 9px;
+  text-align: left;
+  font-size: 13px;
+}
+table.grid th { background: #23272f; font-weight: 600; }
+tr.current td { background: rgba(224, 120, 86, 0.08); }
+.hint { color: var(--muted); font-size: 12.5px; }
+.ok-text { color: var(--ok); }
+.warn-text { color: var(--warn); }
+.bad-text { color: var(--bad); }
+.swatch { border-radius: 6px; border: 1px solid var(--border); display: inline-block; }
+.swatch-wrap { display: inline-flex; flex-direction: column; align-items: center; gap: 3px; }
+.swatch-label { font-size: 11px; color: var(--muted); max-width: 110px; text-align: center; }
+.de-badge { font-weight: 700; padding: 1px 7px; border-radius: 10px; font-size: 12.5px; }
+.de-badge.ok { color: var(--ok); background: rgba(76, 175, 125, 0.12); }
+.de-badge.warn { color: var(--warn); background: rgba(216, 169, 60, 0.12); }
+.de-badge.bad { color: var(--bad); background: rgba(217, 83, 79, 0.12); }
+.photo-canvas {
+  max-width: 100%;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  cursor: crosshair;
+  display: block;
+  margin: 8px 0;
+}
+.skin-canvas {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  display: block;
+  background: #111;
+}
+.skin-canvas.small { aspect-ratio: 1 / 1; }
+.layers-layout {
+  display: grid;
+  grid-template-columns: minmax(300px, 420px) 1fr;
+  gap: 14px;
+  align-items: start;
+}
+.layer-editor { border-top: 1px dashed var(--border); padding-top: 8px; margin-top: 8px; }
+.lights-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 14px;
+  margin-bottom: 14px;
+}
+.light-col canvas { margin: 8px 0; }
+.seed-tip {
+  position: fixed;
+  bottom: 16px;
+  right: 16px;
+  background: var(--accent);
+  color: #14161a;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 13px;
+  max-width: 380px;
+  z-index: 10;
+}
+@media (max-width: 900px) {
+  .layers-layout, .lights-grid { grid-template-columns: 1fr; }
+  nav { width: 110px; }
+}
